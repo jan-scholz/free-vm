@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Click Sprint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Click Sprint</h1>
+    <p>How many times can you click in 10 seconds?</p>
+    <button id="tap">Start</button>
+    <p id="status" role="status"></p>
+    <form id="save" hidden>
+      <input id="name" maxlength="20" placeholder="Your name" required aria-label="Your name">
+      <button>Save score</button>
+    </form>
+    <h2>High scores</h2>
+    <table><tbody id="scores"></tbody></table>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
