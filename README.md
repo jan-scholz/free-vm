@@ -40,7 +40,14 @@ In Cloudflare (manual):
 | `make stop`   | Stop the VM (site goes offline, data is kept)      |
 | `make start`  | Start it again; the app restarts by itself         |
 | `make destroy`| Delete the VM, disk, address and network           |
+| `make status` | Reachability, usage and cost factors               |
 | `make bill`   | Show this month's charges                          |
+
+To let `make status` check your public site, create `local.mk` (ignored by git):
+
+```make
+SITE_URL=https://app.example.com
+```
 
 ## Costs
 

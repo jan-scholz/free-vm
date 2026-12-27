@@ -10,3 +10,4 @@ __pycache__/
 *.pem
 *.key
 reddit-dump.txt
+local.mk

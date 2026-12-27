@@ -1,4 +1,8 @@
-.PHONY: install setup run ssh deploy test verify stop start destroy bill clean clean-all
+# local settings, not committed (e.g. SITE_URL=https://app.example.com)
+-include local.mk
+export SITE_URL
+
+.PHONY: install setup run ssh deploy test verify stop start destroy bill status clean clean-all
 
 install:
 	uv sync
@@ -33,6 +37,10 @@ start:
 # delete the VM, disk, address and network (asks first)
 destroy:
 	./vm.sh destroy
+
+# health and cost factors of the VM
+status:
+	./status.sh
 
 # this month's charges (needs the BigQuery billing export)
 bill:
