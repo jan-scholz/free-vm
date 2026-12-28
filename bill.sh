@@ -24,7 +24,7 @@ MSG
 fi
 
 # The byte limit stops a query from ever becoming expensive.
-bqp query --use_legacy_sql=false --maximum_bytes_billed=1000000000 --max_rows=100 "
+result=$(bqp query --use_legacy_sql=false --maximum_bytes_billed=1000000000 --max_rows=100 "
 WITH items AS (
   SELECT sku.description AS item, currency, cost,
          IFNULL((SELECT SUM(amount) FROM UNNEST(credits)), 0) AS credit
@@ -37,4 +37,9 @@ SELECT IFNULL(item, 'TOTAL') AS sku, ROUND(SUM(cost), 2) AS cost,
        ANY_VALUE(currency) AS currency
 FROM items
 GROUP BY ROLLUP(item)
-ORDER BY item IS NULL, net DESC"
+ORDER BY item IS NULL, net DESC")
+[ -z "$result" ] || echo "$result"
+# Rows in the whole export table (all projects and months); reading this is free.
+rows=$(bqp show --format=json "$DATASET.$TABLE" |
+  uv run --no-project python -c 'import json,sys; print(json.load(sys.stdin)["numRows"])')
+echo "$rows row(s) exported"
